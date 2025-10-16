@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>连连看 - Link Link Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1 class="game-title">连连看</h1>
+            <div class="score-board">
+                <div class="score-item">
+                    <span class="label">分数</span>
+                    <span class="value" id="score">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="label">时间</span>
+                    <span class="value" id="timer">120</span>
+                </div>
+                <div class="score-item">
+                    <span class="label">剩余</span>
+                    <span class="value" id="remaining">0</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-main">
+            <div class="game-board-container">
+                <div id="gameBoard" class="game-board"></div>
+                <div class="game-overlay" id="gameOverlay">
+                    <div class="overlay-content">
+                        <h2 id="overlayTitle">连连看游戏</h2>
+                        <p id="overlayMessage">点击开始游戏</p>
+                        <div class="difficulty-selector">
+                            <h3>选择难度</h3>
+                            <button class="difficulty-btn" data-level="easy">简单 (8x6)</button>
+                            <button class="difficulty-btn" data-level="medium">中等 (10x8)</button>
+                            <button class="difficulty-btn" data-level="hard">困难 (12x10)</button>
+                        </div>
+                        <button id="startButton" class="game-button">开始游戏</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="game-sidebar">
+                <div class="game-info">
+                    <h3>游戏说明</h3>
+                    <p>点击两个相同的图案，如果它们之间的连线不超过2个转折点，就能消除。</p>
+                </div>
+                
+                <div class="controls-container">
+                    <h3>操作说明</h3>
+                    <div class="control-item">
+                        <span class="key">鼠标</span>
+                        <span class="action">点击选择</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">提示</span>
+                        <span class="action">寻找可消除对</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">重排</span>
+                        <span class="action">重新排列</span>
+                    </div>
+                </div>
+                
+                <div class="game-buttons">
+                    <button id="hintButton" class="game-button">提示</button>
+                    <button id="shuffleButton" class="game-button">重排</button>
+                    <button id="pauseButton" class="game-button">暂停</button>
+                    <button id="restartButton" class="game-button">重新开始</button>
+                </div>
+                
+                <div class="progress-container">
+                    <h3>进度</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">0%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="particles" id="particles"></div>
+    <div class="match-effect" id="matchEffect"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
